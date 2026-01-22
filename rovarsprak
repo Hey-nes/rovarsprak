@@ -7,7 +7,7 @@ parser.add_argument("-m", dest="message")
 args = parser.parse_args()
 
 message = args.message
-consonants = "bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ"
+consonants = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
 rovare = ""
 
 for l in message:
@@ -15,5 +15,4 @@ for l in message:
         l = f"{l}o{l}"
     rovare += l
 
-print(f"Your message was: {message}")
-print(f"Your message in rovarsprak is: {rovare}")
+print(rovare)
