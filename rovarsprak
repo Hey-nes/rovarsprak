@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+
+import argparse
+
+parser = argparse.ArgumentParser(prog="rovarsprak")
+parser.add_argument("-m", dest="message")
+args = parser.parse_args()
+
+message = args.message
+consonants = "bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ"
+rovare = ""
+
+for l in message:
+    if l in consonants:
+        l = f"{l}o{l}"
+    rovare += l
+
+print(f"Your message was: {message}")
+print(f"Your message in rovarsprak is: {rovare}")
