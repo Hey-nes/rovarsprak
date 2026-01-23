@@ -1,18 +1,77 @@
 #!/usr/bin/env python3
 
+# Imported the argparse module in order to parse arguments
 import argparse
 
-parser = argparse.ArgumentParser(prog="rovarsprak")
+# Parser conf
+parser = argparse.ArgumentParser(
+    prog="rovarsprak", description="A translation app for rovare"
+)
+
+# These are the flags that are supported
 parser.add_argument("-m", dest="message")
+parser.add_argument("--in", dest="input_file")
+parser.add_argument("--out", dest="output_file")
+
+# Parse arguments and save them to variables
 args = parser.parse_args()
 
 message = args.message
+input_file = args.input_file
+output_file = args.output_file
+
 consonants = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
-rovare = ""
 
-for l in message:
-    if l in consonants:
-        l = f"{l}o{l}"
-    rovare += l
 
-print(rovare)
+# This function translates Swedish to Rovarspraket
+def translate_to_rovar(message):
+    rovar = ""
+
+    for letter in message:
+        if letter in consonants:
+            letter = f"{letter}o{letter}"
+        rovar += letter
+
+    return rovar
+
+
+# This function translates rovarspraket to Swedish
+def translate_to_swedish(message):
+    swedish = ""
+    i = 0
+
+    while i < len(message):
+        if message[i] in consonants and i + 2 < len(message):
+            if message[i + 1] == "o" and message[i + 2] == message[i]:
+                swedish += message[i]
+                i += 3
+                continue
+
+        swedish += message[i]
+        i += 1
+
+    return swedish
+
+
+# This function saves translations to file
+# Translates both Swedish and Rovarspraket
+def save_to_file(input_file, output_file):
+    with open(input_file, "r", encoding="utf-8") as f:
+        input_message = f.read()
+
+    rovare = translate_to_rovar(input_message)
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(rovare)
+
+    """ svenska = translate_to_swedish(input_message)
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(svenska) """
+
+    print("Translation saved successfully.")
+
+
+if message:
+    print(translate_to_rovar(message))
+
+if input_file:
+    save_to_file(input_file, output_file)
