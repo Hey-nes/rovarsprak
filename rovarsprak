@@ -12,6 +12,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument("-m", dest="message")
 parser.add_argument("--in", dest="input_file")
 parser.add_argument("--out", dest="output_file")
+parser.add_argument("-r", dest="reverse", action="store_true")
 
 # Parse arguments and save them to variables
 args = parser.parse_args()
@@ -19,6 +20,7 @@ args = parser.parse_args()
 message = args.message
 input_file = args.input_file
 output_file = args.output_file
+reverse = args.reverse
 
 consonants = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
 
@@ -63,9 +65,10 @@ def save_to_file(input_file, output_file):
     with open(output_file, "w", encoding="utf-8") as f:
         f.write(rovare)
 
-    """ svenska = translate_to_swedish(input_message)
-    with open(output_file, "w", encoding="utf-8") as f:
-        f.write(svenska) """
+    if reverse:
+        svenska = translate_to_swedish(input_message)
+        with open(output_file, "w", encoding="utf-8") as f:
+            f.write(svenska)
 
     print("Translation saved successfully.")
 
