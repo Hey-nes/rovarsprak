@@ -3,16 +3,32 @@
 # Imported the argparse module in order to parse arguments
 import argparse
 
+# Imported datetime for logging
+import datetime
+
+# Daemon related imports
+import os
+import signal
+import sys
+
 # Parser conf
 parser = argparse.ArgumentParser(
     prog="rovarsprak", description="A translation app for rovare"
 )
 
 # These are the flags that are supported
-parser.add_argument("-m", dest="message")
-parser.add_argument("--in", dest="input_file")
-parser.add_argument("--out", dest="output_file")
-parser.add_argument("-r", dest="reverse", action="store_true")
+parser.add_argument("-m", dest="message", help="Message to translate directly")
+parser.add_argument("--in", dest="input_file", help="Input file for translations")
+parser.add_argument("--out", dest="output_file", help="Output file for translations")
+parser.add_argument(
+    "-r",
+    dest="reverse",
+    action="store_true",
+    help="Translate from Rovarspraket to Swedish",
+)
+parser.add_argument(
+    "--daemonize", dest="daemonize", action="store_true", help="Run as a daemon"
+)
 
 # Parse arguments and save them to variables
 args = parser.parse_args()
@@ -21,7 +37,10 @@ message = args.message
 input_file = args.input_file
 output_file = args.output_file
 reverse = args.reverse
+daemonize = args.daemonize
 
+
+# Define consonants for translation
 consonants = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
 
 
@@ -37,7 +56,7 @@ def translate_to_rovar(message):
     return rovar
 
 
-# This function translates rovarspraket to Swedish
+# This function translates Rovarspraket to Swedish
 def translate_to_swedish(message):
     swedish = ""
     i = 0
@@ -58,23 +77,69 @@ def translate_to_swedish(message):
 # This function saves translations to file
 # Translates both Swedish and Rovarspraket
 def save_to_file(input_file, output_file):
-    with open(input_file, "r", encoding="utf-8") as f:
-        input_message = f.read()
+    try:
+        with open(input_file, "r", encoding="utf-8") as f:
+            input_message = f.read()
 
-    rovare = translate_to_rovar(input_message)
-    with open(output_file, "w", encoding="utf-8") as f:
-        f.write(rovare)
+        if reverse:
+            result = translate_to_swedish(input_message)
 
-    if reverse:
-        svenska = translate_to_swedish(input_message)
+        else:
+            result = translate_to_rovar(input_message)
+
         with open(output_file, "w", encoding="utf-8") as f:
-            f.write(svenska)
+            f.write(result)
 
-    print("Translation saved successfully.")
+    except Exception as e:
+        log_error(str(e))
 
 
-if message:
-    print(translate_to_rovar(message))
+# Error logging helper function
+def log_error(message):
+    with open("/tmp/rovarsprak_error.log", "a", encoding="utf-8") as f:
+        f.write(f"[{datetime.now().isoformat()}] {message}\n")
 
-if input_file:
+
+# Signal handlers for sighup and sigterm
+def handle_sighup(signum, frame):
+    if not input_file or not output_file:
+        log_error("SIGHUP received but input_file or output_file not set.")
+        return
+
+    save_to_file(input_file, output_file)
+
+
+def handle_sigterm(signum, frame):
+    sys.exit(0)
+
+
+# This function daemonizes the process
+def run_daemon():
+    pid = os.fork()
+
+    if pid > 0:
+        sys.exit(0)
+
+    os.setsid()
+
+    signal.signal(signal.SIGHUP, handle_sighup)
+    signal.signal(signal.SIGTERM, handle_sigterm)
+
+    while True:
+        signal.pause()
+
+
+if daemonize:
+    run_daemon()
+
+elif message:
+    if reverse:
+        print(translate_to_swedish(message))
+    else:
+        print(translate_to_rovar(message))
+
+elif input_file:
+    if not output_file:
+        parser.error("--in requires --out")
+
     save_to_file(input_file, output_file)
