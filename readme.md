@@ -1,4 +1,15 @@
+# Lore
+
+
+The "Rovare" have since the days of Astrid Lindgren adopted a coded way of speaking regular Swedish called "Rovarsprak". Since then, they no longer understand regular Swedish, and are in desperate need of a useful translation device. I was contracted by the "Rovare" to construct a program which can provide translations for them, I recieved instructions in four parts:
+
+1. Translate Swedish to Rövarspråk using the `-m` flag. The translated message should be printed to stdout.
+2. Save messages and translations to files with `--in` for input and `--out` for output.
+3. Translate from Rövarspråk back to Swedish using the `-r` flag.
+4. Daemonize the program with `--daemonize` so it can translate input to output files when signaled.
+
 # Setup instructions
+
 
 1. Make the script executable:
 ```bash
@@ -11,6 +22,7 @@ python3 --version
 3. Run on a UNIX based system
 
 ## Usage
+
 
 The following options are supported:
   `-m "message"` -> Translates a message provided directly on the command line from Swedish to Rovarsprak.
