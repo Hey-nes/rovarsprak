@@ -11,15 +11,17 @@ The "Rovare" have since the days of Astrid Lindgren adopted a coded way of speak
 # Setup instructions
 
 
-1. Make the script executable:
+**This script only works on UNIX based systems**
+1. Clone the repo, cd into the folder
+2. Make the script executable:
 ```bash
 chmod +x rovarsprak
 ```
-2. Make sure you have **Python 3** installed:
+3. Make sure you have **Python 3** installed:
 ```bash
 python3 --version
 ```
-3. Run on a UNIX based system
+4. Have fun translating!
 
 ## Usage
 
@@ -28,7 +30,7 @@ The following options are supported:
   `-m "message"` -> Translates a message provided directly on the command line from Swedish to Rovarsprak.
   `--in INPUT_FILE` and `--out OUTPUT_FILE` -> Specify an input and output file for translation.
   `-r` -> Reverses the translation, translates from Rovarsprak to Swedish.
-  `--daemonize` -> Runs the script as a daemon, only file based translations are supported in daemon mode.
+  `--daemonize` -> Runs the script as a daemon. Please note that only file based translation is available in daemon mode.
 
 ## Test by running these commands and compare output:
 
@@ -71,7 +73,7 @@ jag ar en daemon
 cat rovar
 # Output: Nothing, it's empty.
 kill -SIGHUP `pidof rovarsprak`
-# On Linux only; on macOS, find PID with `ps aux | grep rovarsprak` instead
+# pidof on Linux only; on others find PID with `ps aux | grep rovarsprak` instead
 cat rovar
 # Output:
 jojagog aror enon dodaemomonon
