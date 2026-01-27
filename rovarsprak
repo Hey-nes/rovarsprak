@@ -3,8 +3,8 @@
 # Imported the argparse module in order to parse arguments
 import argparse
 
-# Imported datetime for logging
-import datetime
+# Imported datetime for logging function
+from datetime import datetime
 
 # Daemon related imports
 import os
@@ -38,7 +38,6 @@ input_file = args.input_file
 output_file = args.output_file
 reverse = args.reverse
 daemonize = args.daemonize
-
 
 # Define consonants for translation
 consonants = "bcdfghjklmnpqrstvwxzBCDFGHJKLMNPQRSTVWXZ"
